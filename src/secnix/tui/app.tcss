@@ -1,0 +1,20 @@
+#hosts { height: 1fr; }
+#log { height: 12; border-top: solid $primary; }
+.title { text-style: bold; padding: 0 1; }
+.hint { color: $text-muted; padding: 0 1; }
+HostForm, Confirm, TextView, OSPicker { align: center middle; }
+#dialog {
+    width: 80; height: auto; max-height: 90%;
+    border: thick $primary; background: $surface; padding: 1 2;
+}
+#dialog.wide { width: 90%; height: 80%; }
+#dialog .row { height: auto; }
+#dialog .row > Vertical { height: auto; width: 1fr; margin-right: 1; }
+#dialog .buttons { height: auto; margin-top: 1; align-horizontal: right; }
+#dialog .buttons Button { margin-left: 1; }
+#confirm-body { height: auto; max-height: 20; }
+#text { height: 1fr; }
+#updates { height: 1fr; }
+#lastlog { height: 14; }
+#oslist { height: auto; max-height: 10; }
+#dialog .buttons .hint { width: 1fr; }

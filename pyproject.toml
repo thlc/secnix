@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "secnix"
+version = "0.1.0"
+description = "Security HQ: monitor and upgrade servers over SSH"
+requires-python = ">=3.11"
+dependencies = ["textual>=0.80", "asyncssh>=2.14", "bcrypt>=4"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio"]
+
+[project.scripts]
+secnix = "secnix.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"secnix.tui" = ["*.tcss"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = ['ignore:.*bcrypt.kdf:UserWarning']
+testpaths = ["tests"]
